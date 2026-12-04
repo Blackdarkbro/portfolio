@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1642" height="1631" viewBox="0 0 1642 1631" fill="none">
+  <defs>
+    <radialGradient id="glow-0">
+      <stop stop-color="#C82050" stop-opacity="0.65"/>
+      <stop offset="0.28" stop-color="#C82050" stop-opacity="0.5655"/>
+      <stop offset="0.5" stop-color="#C82050" stop-opacity="0.3380"/>
+      <stop offset="0.68" stop-color="#C82050" stop-opacity="0.1430"/>
+      <stop offset="0.82" stop-color="#C82050" stop-opacity="0.0390"/>
+      <stop offset="0.93" stop-color="#C82050" stop-opacity="0.0052"/>
+      <stop offset="1" stop-color="#C82050" stop-opacity="0"/>
+    </radialGradient>
+<radialGradient id="glow-1">
+      <stop stop-color="#CD277F" stop-opacity="0.5"/>
+      <stop offset="0.28" stop-color="#CD277F" stop-opacity="0.4350"/>
+      <stop offset="0.5" stop-color="#CD277F" stop-opacity="0.2600"/>
+      <stop offset="0.68" stop-color="#CD277F" stop-opacity="0.1100"/>
+      <stop offset="0.82" stop-color="#CD277F" stop-opacity="0.0300"/>
+      <stop offset="0.93" stop-color="#CD277F" stop-opacity="0.0040"/>
+      <stop offset="1" stop-color="#CD277F" stop-opacity="0"/>
+    </radialGradient>
+<radialGradient id="glow-2">
+      <stop stop-color="#B961A4" stop-opacity="0.15"/>
+      <stop offset="0.28" stop-color="#B961A4" stop-opacity="0.1305"/>
+      <stop offset="0.5" stop-color="#B961A4" stop-opacity="0.0780"/>
+      <stop offset="0.68" stop-color="#B961A4" stop-opacity="0.0330"/>
+      <stop offset="0.82" stop-color="#B961A4" stop-opacity="0.0090"/>
+      <stop offset="0.93" stop-color="#B961A4" stop-opacity="0.0012"/>
+      <stop offset="1" stop-color="#B961A4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="864" cy="750" rx="723" ry="695" fill="url(#glow-0)"/>
+<ellipse cx="615" cy="1017" rx="560" ry="559" fill="url(#glow-1)"/>
+<ellipse cx="601.5" cy="1187" rx="219.5" ry="219" fill="url(#glow-2)"/>
+</svg>

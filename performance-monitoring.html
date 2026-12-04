@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Noto+Serif+Display:wdth,wght@89,600;89,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/common.css">
-    <link rel="stylesheet" href="css/case.css">
+    <link rel="stylesheet" href="css/case.css?v=first-screen-4">
     <link rel="stylesheet" href="css/converter.css">
 </head>
 <body class="page-case">
@@ -21,9 +21,13 @@
         </a>
         <div class="header-right">
             <div class="lang-switcher">
-                <button class="lang-btn" data-lang="ru">Ru</button>
-                <button class="lang-btn active" data-lang="en">Eng</button>
+                <button class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+                <button class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
             </div>
+            <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+                <img class="theme-icon theme-icon-moon" src="images/hero/first-screen/moon.svg" width="20" height="20" alt="">
+                <img class="theme-icon theme-icon-sun" src="images/hero/first-screen/sun.svg" width="16" height="16" alt="">
+            </button>
         </div>
     </header>
 
@@ -31,7 +35,8 @@
         <!-- Hero Section -->
         <section class="case-hero">
             <div class="case-hero-gradient case-converter-gradient">
-                <img src="images/case-perfomance-monitoring/phoenix-gradient.svg" alt="" class="gradient-img">
+                <img src="images/case-perfomance-monitoring/phoenix-gradient.svg" alt="" class="gradient-img gradient-img-light">
+                <img src="images/case-perfomance-monitoring/phoenix-gradient-dark.svg" alt="" class="gradient-img gradient-img-dark">
             </div>
             <div class="case-hero-content">
                 <div class="case-hero-text">
@@ -302,11 +307,33 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-content">
-            <a href="/" class="footer-logo" data-i18n="footer.logo">Valeryia Bulakhava | Product designer</a>
-            <div class="footer-links">
-                <a href="https://www.linkedin.com/in/valeryia-bulakhava/" target="_blank" class="footer-link">LinkedIn</a>
-                <a href="https://dribbble.com/Sougura" target="_blank" class="footer-link">Dribbble</a>
-            </div>
+            <a href="/" class="footer-logo" data-i18n="footer.logo">Valeryia Bulakhava</a>
+                <nav class="hero-contacts footer-contacts" aria-label="Contact links" data-i18n-aria="hero.contacts.label">
+                    <a class="hero-contact hero-contact-linkedin" aria-label="LinkedIn" href="https://www.linkedin.com/in/valeryia-bulakhava/" target="_blank" rel="noopener noreferrer">
+                        <span class="contact-icon">
+                            <img class="contact-icon-default" src="images/hero/first-screen/linkedin.svg" width="20" height="20" alt="">
+                            <img class="contact-icon-hover" src="images/hero/first-screen/linkedin-hover.svg" width="20" height="20" alt="">
+                        </span>
+                        <span>LinkedIn</span>
+                        <img class="contact-arrow" src="images/hero/first-screen/arrow-linkedin.svg" width="20" height="20" alt="">
+                    </a>
+                    <a class="hero-contact hero-contact-email" aria-label="Email" data-i18n-aria="hero.contacts.email" href="mailto:leralera533@gmail.com">
+                        <span class="contact-icon">
+                            <img class="contact-icon-default" src="images/hero/first-screen/email.svg" width="24" height="24" alt="">
+                            <img class="contact-icon-hover" src="images/hero/first-screen/email-hover.svg" width="24" height="24" alt="">
+                        </span>
+                        <span data-i18n="hero.contacts.email">Email</span>
+                        <img class="contact-arrow" src="images/hero/first-screen/arrow-contact.svg" width="20" height="20" alt="">
+                    </a>
+                    <a class="hero-contact hero-contact-dribbble" aria-label="Dribbble" href="https://dribbble.com/Sougura" target="_blank" rel="noopener noreferrer">
+                        <span class="contact-icon">
+                            <img class="contact-icon-default" src="images/hero/first-screen/dribbble.svg" width="24" height="24" alt="">
+                            <img class="contact-icon-hover" src="images/hero/first-screen/dribbble-hover.svg" width="24" height="24" alt="">
+                        </span>
+                        <span>Dribbble</span>
+                        <img class="contact-arrow" src="images/hero/first-screen/arrow-contact.svg" width="20" height="20" alt="">
+                    </a>
+                </nav>
         </div>
     </footer>
 
