@@ -17,10 +17,10 @@ html {
 
 body {
     font-family: "IBM Plex Mono", monospace;
-    background-color: #F4F3F3;
+    background-color: var(--page-background);
     line-height: 1.5;
     font-size: 16px;
-    color: #181818;
+    color: var(--text-color);
     min-height: 100vh;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -29,11 +29,58 @@ body {
 
 /* Breakpoints */
 :root {
+    --page-background: #f4f3f3;
+    --text-color: #181818;
+    --control-surface: #e5e3e9;
+    --selected-background: #181818;
+    --selected-text: #ffffff;
+    --divider-color: #d4d4e2;
     --bp-mobile: 360px;
     --bp-tablet: 640px;
 }
 
+[data-theme="dark"] {
+    color-scheme: dark;
+    --page-background: #171614;
+    --text-color: #ece7df;
+    --control-surface: #353239;
+    --selected-background: #f4f3f3;
+    --selected-text: #181818;
+    --divider-color: #45414b;
+}
+
+/* Reveal the new theme from its toggle while preserving the previous view. */
+html[data-theme-transition]::view-transition-old(root),
+html[data-theme-transition]::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+html[data-theme-transition]::view-transition-old(root) {
+    z-index: 1;
+}
+
+html[data-theme-transition]::view-transition-new(root) {
+    z-index: 2;
+    animation: theme-reveal 500ms linear both;
+    will-change: clip-path;
+}
+
+@keyframes theme-reveal {
+    from {
+        clip-path: var(--theme-reveal-start);
+    }
+    to {
+        clip-path: var(--theme-reveal-end);
+    }
+}
+
 /* Header */
+.case-title .chapter-long-word,
+.case-hero-title .chapter-long-word {
+    hyphens: auto;
+}
+
 .header {
     display: flex;
     justify-content: space-between;
@@ -45,7 +92,7 @@ body {
 }
 
 .logo {
-    color: #181818;
+    color: var(--text-color);
     text-decoration: none;
     z-index: 2;
     display: inline-flex;
@@ -57,49 +104,96 @@ body {
     z-index: 2;
     display: flex;
     align-items: center;
-    gap: 36px;
+    gap: 8px;
 }
 
-/* Language Switcher */
+/* Header controls */
+.header .logo {
+    font-size: 18px;
+    line-height: 1.1;
+}
+
 .lang-switcher {
-    display: flex;
-    background: rgba(212, 212, 226, 0.4);
-    border-radius: 47px;
-    padding: 2px;
-    width: 120px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 2px;
+    background: var(--control-surface);
+    border-radius: 20px;
+    padding: 3px;
     height: 40px;
-}
-
-/* Страница кейса: другой фон переключателя языка */
-body.page-case .lang-switcher {
-    background: rgba(255, 255, 255, 0.45);
+    width: 85px;
+    flex-shrink: 0;
 }
 
 .lang-btn {
-    flex: 1;
     display: flex;
     justify-content: center;
     align-items: center;
+    height: 34px;
+    padding: 0 10px;
     font-family: "IBM Plex Mono", monospace;
     font-weight: 500;
     font-size: 14px;
-    line-height: 1.15;
-    color: #63616b;
+    line-height: 1.12;
+    color: var(--text-color);
     background: transparent;
     border: none;
-    border-radius: 33px;
+    border-radius: 17px;
     cursor: pointer;
-    transition: all 0.25s ease;
+    transition: background-color 180ms ease, color 180ms ease;
 }
 
 .lang-btn.active {
-    background: #FFFFFF;
+    background: var(--selected-background);
+    color: var(--selected-text);
     font-weight: 600;
-    color: #181818;
 }
 
 .lang-btn:hover:not(.active) {
-    background: rgba(255, 255, 255, 0.5);
+    background: color-mix(in srgb, var(--text-color) 8%, transparent);
+}
+
+.theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--control-surface);
+    cursor: pointer;
+}
+
+.theme-icon {
+    grid-area: 1 / 1;
+    display: block;
+}
+
+.theme-icon-sun,
+[data-theme="dark"] .theme-icon-moon {
+    display: none;
+}
+
+[data-theme="dark"] .theme-icon-sun {
+    display: block;
+    filter: invert(1);
+}
+
+[data-theme="dark"] .logo svg {
+    filter: invert(1);
+}
+
+:is(.lang-btn, .theme-toggle, .hero-contact):focus-visible {
+    outline: 2px solid var(--text-color);
+    outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+    .header .logo {
+        font-size: 14px;
+    }
 }
 
 /* Main */
@@ -114,7 +208,7 @@ body.page-case .lang-switcher {
 /* Разделитель между карточками кейсов на главной */
 .design-section-divider {
     height: 0;
-    border-top: 1px solid #d4d4e2;
+    border-top: 1px solid var(--divider-color);
     margin: 0 40px;
 }
 
@@ -137,6 +231,13 @@ body.page-case .lang-switcher {
     background-position: center top;
     background-size: 20px 13px;
     pointer-events: none;
+}
+
+[data-theme="dark"] .wavy-line::before {
+    background-image: none;
+    background-color: #ece7df;
+    -webkit-mask: url("../images/hero/wave-test.png") center top / 20px 13px repeat-y;
+    mask: url("../images/hero/wave-test.png") center top / 20px 13px repeat-y;
 }
 
 .block-gap-30 {
@@ -165,7 +266,7 @@ body.page-case .lang-switcher {
 }
 
 .title-h3 {
-    font-family: 'Noto Serif Display', serif;
+    font-family: 'Playfair Display', serif;
     font-weight: 700;
     font-size: 30px;
 }
@@ -175,14 +276,14 @@ body.page-case .lang-switcher {
 }
 
 .title-h2 {
-    font-family: 'Noto Serif Display', serif;
+    font-family: 'Playfair Display', serif;
     font-weight: 700;
-    font-size: 42px;
+    font-size: 38px;
     line-height: 1;
 }
 
 .title-h4 {
-    font-family: 'Noto Serif Display', serif;
+    font-family: 'Playfair Display', serif;
     font-weight: 700;
     font-size: 20px;
 }
@@ -190,7 +291,7 @@ body.page-case .lang-switcher {
 /* Footer */
 .footer {
     padding: 30px 40px;
-    border-top: 1px solid #D4D4E2;
+    border-top: 1px solid var(--divider-color);
     max-width: 1200px;
     /* margin: 160px auto 0; */
     margin: 0 auto;
@@ -202,14 +303,15 @@ body.page-case .lang-switcher {
     justify-content: space-between;
     align-items: center;
     width: 100%;
+    gap: 24px;
 }
 
 .footer-logo {
     font-family: "IBM Plex Mono", monospace;
     font-weight: 400;
-    font-size: 16px;
+    font-size: 18px;
     line-height: 1.5;
-    color: #181818;
+    color: var(--text-color);
     text-decoration: none;
     transition: opacity 0.2s ease;
 }
@@ -218,23 +320,125 @@ body.page-case .lang-switcher {
     opacity: 0.6;
 }
 
-.footer-links {
+/* Shared contacts on the first screen and in every footer. */
+.hero-contacts {
     display: flex;
-    gap: 26px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 32px;
 }
 
-.footer-link {
-    font-family: "IBM Plex Mono", monospace;
-    font-weight: 400;
-    font-size: 16px;
-    line-height: 1.5;
-    color: #181818;
+.hero-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding-block: 8px;
+    color: var(--text-color);
     text-decoration: none;
-    transition: opacity 0.2s ease;
+    font-size: 18px;
+    line-height: 27px;
 }
 
-.footer-link:hover {
-    opacity: 0.6;
+.contact-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--control-surface);
+    border-radius: 12px;
+    transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.hero-contact-linkedin .contact-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+}
+
+.contact-icon img {
+    grid-area: 1 / 1;
+    display: block;
+    transition: opacity 180ms ease;
+}
+
+.contact-icon-hover {
+    opacity: 0;
+}
+
+.contact-arrow {
+    display: block;
+    flex-shrink: 0;
+    transition: transform 200ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.hero-contact:is(:hover, :focus-visible) .contact-arrow {
+    transform: translate(2px, -2px);
+}
+
+.hero-contact:is(:hover, :focus-visible) .contact-icon {
+    background: var(--contact-color);
+    border-color: var(--contact-color);
+}
+
+.hero-contact:is(:hover, :focus-visible) .contact-icon-default {
+    opacity: 0;
+}
+
+.hero-contact:is(:hover, :focus-visible) .contact-icon-hover {
+    opacity: 1;
+}
+
+.hero-contact-linkedin {
+    --contact-color: #007cbf;
+}
+
+.hero-contact-email {
+    --contact-color: #2495ea;
+}
+
+.hero-contact-dribbble {
+    --contact-color: #ea4c89;
+}
+
+[data-theme="dark"] .contact-icon-default,
+[data-theme="dark"] .contact-arrow {
+    filter: invert(1);
+}
+
+@media (max-width: 1024px) {
+    .hero-contacts {
+        gap: 16px;
+    }
+
+    .hero-contact {
+        gap: 0;
+    }
+
+    .hero-contact > span:not(.contact-icon),
+    .hero-contact .contact-arrow {
+        display: none;
+    }
+
+    .hero-contact .contact-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-icon,
+    .contact-icon img,
+    .contact-arrow {
+        transition: none;
+    }
+
+    .hero-contact:is(:hover, :focus-visible) .contact-arrow {
+        transform: none;
+    }
 }
 
 /* --- Общие медиа (header, main, footer) --- */
@@ -252,12 +456,8 @@ body.page-case .lang-switcher {
         text-align: center;
     }
 
-    .footer-links {
-        justify-content: center;
-    }
-
     .title-h2 {
-        letter-spacing: -0.03em;
+        letter-spacing: 0;
         font-size: 32px;
         min-width: 0;
         word-wrap: break-word;
