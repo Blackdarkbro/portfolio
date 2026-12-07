@@ -69,11 +69,13 @@
 }
 
 .case-hero-title {
-    font-family: 'Noto Serif Display', serif;
-    font-size: 50px;
+    font-family: 'Playfair Display', serif;
+    font-size: 46px;
     line-height: 1.1;
     word-wrap: break-word;
     overflow-wrap: break-word;
+    word-break: normal;
+    hyphens: manual;
 }
 
 .case-hero-image {
@@ -427,7 +429,7 @@
 }
 
 .title-h3 {
-    font-family: 'Noto Serif Display', serif;
+    font-family: 'Playfair Display', serif;
     font-weight: 700;
     font-size: 30px;
 }
@@ -468,6 +470,13 @@
     line-height: 1;
     white-space: nowrap;
     flex-shrink: 0;
+}
+
+.design-chapter-header > :not(.design-chapter-number),
+.letter-chapter-title > :not(.design-chapter-number) {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
 }
 
 .design-summary {
@@ -897,8 +906,32 @@
 }
 
 @media (max-width: 480px) {
+    .design-chapter-header,
+    .letter-chapter-title:has(> .design-chapter-number) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .design-chapter-header > :not(.design-chapter-number),
+    .letter-chapter-title > :not(.design-chapter-number) {
+        width: 100%;
+        hyphens: manual;
+        word-break: normal;
+    }
+
+    .chapter-long-word {
+        hyphens: auto;
+    }
+}
+
+@media (max-width: 480px) {
     .case-hero {
         padding: 60px 20px 0px
+    }
+
+    .case-hero-title {
+        font-size: clamp(32px, 9vw, 40px);
     }
     
     .case-section {
